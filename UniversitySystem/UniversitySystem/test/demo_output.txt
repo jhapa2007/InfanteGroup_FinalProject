@@ -1,0 +1,566 @@
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: 0: [UNDERGRAD] 2026-001 - Maria Santos (BS Information Technology)
+1: [GRAD] 2026-002 - Juan Dela Cruz (Thesis: AI in Distributed Systems)
+2: [EXCHANGE] 2026-003 - Kenji Takahashi (Tokyo Tech)
+3: [TA] 2026-004 - Elena Reyes (Assisting: CS101 - Intro to Programming)
+4: [AUDITOR] 2026-005 - Carlos Mendoza (Department of Science and Tech)
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Course Code (e.g., IT202): Units: [ENROLL] Added IT202 to Maria Santos. Total units: 3
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Course Code (e.g., IT202): Units: [ENROLL] Added IT203 to Maria Santos. Total units: 8
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Course Code (e.g., IT202): Units: [ERROR] Max unit load (24) exceeded for Maria Santos. Current load: 8u.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Course Code (e.g., IT202): Units: [ERROR] IT202 is already in the course load.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Current courses: [IT202 (3u), IT203 (5u)]
+Course Code to drop: [ERROR] Course IT2 was not found.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Current courses: [IT202 (3u), IT203 (5u)]
+Course Code to drop: [DROP] Dropped IT203 (5u) for Maria Santos. Total units: 3
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): [ASSESSMENT] Gross: PHP 9,000.00 | Amount Due: PHP 9,000.00
+Apply Grant/Discount? (y/n): Enter discount rate (e.g., 0.20 for 20%): [GRANT] Discount rate set to 20%.
+[ASSESSMENT] Updated Amount Due: PHP 7,200.00
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): [BILLING] Outstanding balance: PHP 7,200.00
+Enter Payment Amount (PHP): [ERROR] Payment amount must be greater than zero.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): [BILLING] Outstanding balance: PHP 7,200.00
+Enter Payment Amount (PHP): [ERROR] Please enter a number, such as 1500 or 0.20.
+Enter Payment Amount (PHP): [BILLING] Payment of PHP 2,000.00 received from Maria Santos. Remaining balance: PHP 5,200.00
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): [BILLING] Outstanding balance: PHP 5,200.00
+Enter Payment Amount (PHP): [ERROR] Payment of PHP 999,999.00 exceeds the outstanding balance of PHP 5,200.00.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): === OFFICIAL RECORD: Maria Santos [2026-001] ===
+Program: BS Information Technology
+Courses: [IT202 (3u)] | Units: 3
+Gross Charges: PHP 9,000.00 | Scholarship (20%): PHP 1,800.00 | Paid: PHP 2,000.00
+Current Balance: PHP 5,200.00
+[CLEARANCE] HOLD: Maria Santos still owes PHP 5,200.00.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): [BILLING] Outstanding balance: PHP 5,200.00
+Enter Payment Amount (PHP): [BILLING] Payment of PHP 5,200.00 received from Maria Santos. Remaining balance: PHP 0.00
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): === OFFICIAL RECORD: Maria Santos [2026-001] ===
+Program: BS Information Technology
+Courses: [IT202 (3u)] | Units: 3
+Gross Charges: PHP 9,000.00 | Scholarship (20%): PHP 1,800.00 | Paid: PHP 7,200.00
+Current Balance: PHP 0.00
+[CLEARANCE] Maria Santos is CLEARED for exams.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Course Code (e.g., IT202): Units: [ENROLL] Added CS501 to Juan Dela Cruz. Total units: 6
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): [ASSESSMENT] Gross: PHP 22,800.00 | Amount Due: PHP 22,800.00
+Apply Grant/Discount? (y/n): Enter flat research grant in PHP: [GRANT] Research grant of PHP 50,000.00 recorded.
+[ASSESSMENT] Updated Amount Due: PHP 0.00
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): === GRADUATE RECORD: Juan Dela Cruz [2026-002] ===
+Thesis: AI in Distributed Systems
+Courses: [CS501 (6u)] | Units: 6
+Gross Charges: PHP 22,800.00 | Research grant (PHP 50,000.00 awarded): PHP 22,800.00 | Paid: PHP 0.00
+Current Balance: PHP 0.00
+[CLEARANCE] Grad student Juan Dela Cruz is CLEARED.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): 1. Update Thesis Topic (Grad Only)
+2. Update Visa Status (Exchange Only)
+3. Update Stipend Amount (TA Only)
+Select: [ERROR] Maria Santos is UNDERGRAD, not a graduate student. Nothing was changed.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): 1. Update Thesis Topic (Grad Only)
+2. Update Visa Status (Exchange Only)
+3. Update Stipend Amount (TA Only)
+Select: New Thesis Topic: Updated successfully.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): 1. Update Thesis Topic (Grad Only)
+2. Update Visa Status (Exchange Only)
+3. Update Stipend Amount (TA Only)
+Select: New Visa Status (ACTIVE/EXPIRED): Updated successfully. Visa is now EXPIRED.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Course Code (e.g., IT202): Units: [ERROR] Cannot enroll Kenji Takahashi: visa is not ACTIVE.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): 1. Update Thesis Topic (Grad Only)
+2. Update Visa Status (Exchange Only)
+3. Update Stipend Amount (TA Only)
+Select: New Monthly Stipend: Updated successfully. Stipend is now PHP 20,000.00.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Course Code (e.g., IT202): Units: [ENROLL] Added CS601 to Elena Reyes. Total units: 3
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): [ASSESSMENT] Gross: PHP 14,400.00 | Amount Due: PHP 0.00
+Apply Grant/Discount? (y/n): Enter stipend raise rate (e.g., 0.10 for 10%): [PAYROLL] Monthly stipend is now PHP 22,000.00.
+[ASSESSMENT] Updated Amount Due: PHP 0.00
+[PAYROLL] Net stipend payout: PHP 7,600.00
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): Course Code (e.g., IT202): [ENROLL] Added IT101 to Carlos Mendoza. Total units: 0
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): [ASSESSMENT] Gross: PHP 2,000.00 | Amount Due: PHP 2,000.00
+Apply Grant/Discount? (y/n): 
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 4): === CERTIFICATE OF ATTENDANCE (NO CREDIT): Carlos Mendoza [2026-005] ===
+Organization: Department of Science and Tech
+Courses: [IT101 [AUDIT]] | Units: 0
+Gross Charges: PHP 2,000.00 | Corporate partner discount (0%): PHP 0.00 | Paid: PHP 0.00
+Current Balance: PHP 2,000.00
+[CLEARANCE] HOLD: Library/Campus pass SUSPENDED: Carlos Mendoza still owes PHP 2,000.00.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): Enter ID: Enter Full Name: Enter Thesis Topic: [REG] Grad Student Ana Cruz (2026-006) | Thesis: Blockchain for Credential Verification
+[INFO] Saved at index 5.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): Enter ID: Enter Full Name: Enter Degree Program: [ERROR] ID 2026-006 is already registered to Ana Cruz.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): [ERROR] Unknown type.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 5): [ERROR] Invalid index. Enter a number from 0 to 5.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Enter Record Index (0 to 5): [ERROR] Please enter a whole number.
+Enter Record Index (0 to 5): [ERROR] Invalid index. Enter a number from 0 to 5.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: 0: [UNDERGRAD] 2026-001 - Maria Santos (BS Information Technology)
+1: [GRAD] 2026-002 - Juan Dela Cruz (Thesis: Distributed AI for Smart Campuses)
+2: [EXCHANGE] 2026-003 - Kenji Takahashi (Tokyo Tech)
+3: [TA] 2026-004 - Elena Reyes (Assisting: CS101 - Intro to Programming)
+4: [AUDITOR] 2026-005 - Carlos Mendoza (Department of Science and Tech)
+5: [GRAD] 2026-006 - Ana Cruz (Thesis: Blockchain for Credential Verification)
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: 0: [UNDERGRAD] 2026-001 - Maria Santos (BS Information Technology)
+1: [GRAD] 2026-002 - Juan Dela Cruz (Thesis: Distributed AI for Smart Campuses)
+2: [EXCHANGE] 2026-003 - Kenji Takahashi (Tokyo Tech)
+3: [TA] 2026-004 - Elena Reyes (Assisting: CS101 - Intro to Programming)
+4: [AUDITOR] 2026-005 - Carlos Mendoza (Department of Science and Tech)
+5: [GRAD] 2026-006 - Ana Cruz (Thesis: Blockchain for Credential Verification)
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Invalid option.
+
+=======================================================
+   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   
+=======================================================
+1. List All Registered Records
+2. Register New Person
+3. Enroll Course
+4. Assess Tuition / Billing & Apply Grant
+5. Process Payment
+6. View Official Record & Check Clearance
+7. Special Administrative Update
+8. Drop Course
+0. Exit System
+Select option: Shutting down University System...
