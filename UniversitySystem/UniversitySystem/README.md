@@ -1,9 +1,6 @@
-# University Enrollment & Billing System (ITMC212) – Broncano & Caro
-
-Refactored, multi-package version of `UniversityLegacySystem.java`.
+# University Enrollment & Billing System (ITMC212)
 - **Broncano** – model layer: `capability`, `model`, `common`, `exception`
 - **Caro** – operations layer: `service`, `controller`, `UniversitySystem` (main)
-Pure Java, no external libraries, compiles on Java 8 or newer.
 
 ## Folders
 ```
@@ -22,13 +19,7 @@ test/demo_output.txt        output of that session
 ```
 
 ## Compile, run and test
-macOS / Linux / Git Bash:
-```
-javac -d out $(find src test -name "*.java")
-java -cp out university.UniversitySystem          # interactive menu
-java -cp out ModelSmokeTest                       # model checks
-java -cp out university.UniversitySystem < test/demo_input.txt   # scripted demo
-```
+
 Windows PowerShell:
 ```
 javac -d out (Get-ChildItem -Recurse -Filter *.java src,test).FullName
@@ -61,7 +52,7 @@ Options 0–7 keep the legacy numbering. **8. Drop Course** is new (the legacy c
   `if (target instanceof GraduateStudent) { ((GraduateStudent) target).setThesisTopic(...); } else { print "not a grad student" }`
   Visa: `setVisaStatus(VisaStatus.fromText(input))`. Stipend: `setMonthlyStipend(amount)`.
 
-## Behavior changes vs. legacy (on purpose – see Section II, Table "Legacy defects")
+## Behavior changes vs. legacy
 - Drop subtracts the course's real units; exact code match; no duplicate courses.
 - Re-assessing keeps earlier payments; discounts don't stack.
 - Clearance needs a current assessment (re-assess after enrolling/dropping or changing a discount).
