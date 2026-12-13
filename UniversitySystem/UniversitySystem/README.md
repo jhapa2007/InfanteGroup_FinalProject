@@ -6,15 +6,24 @@
 ```
 src/university/capability/  7 interfaces (Enrollable, Billable, Clearable, RecordIssuable,
                             DiscountEligible, GrantRecipient, StipendEarner)
+
 src/university/model/       UniversityMember, Enrollee (abstract) + the 5 entity classes
+
 src/university/common/      Course, CourseLoad, Ledger, FeeSchedule, VisaStatus,
                             ClearanceStatus, Money, Validate
+
 src/university/exception/   UniversityException + Enrollment/Billing/Validation exceptions
+
 src/university/service/     RecordService (record list, unique IDs, index checks)
+
 src/university/controller/  ConsoleController (menu), ConsoleInput (safe number input)
+
 src/university/UniversitySystem.java   main()
+
 test/ModelSmokeTest.java    43 plain-Java checks of the model (no JUnit)
+
 test/demo_input.txt         scripted console session covering every menu option
+
 test/demo_output.txt        output of that session
 ```
 
