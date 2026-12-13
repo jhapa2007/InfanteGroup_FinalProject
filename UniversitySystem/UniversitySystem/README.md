@@ -29,40 +29,46 @@ test/demo_output.txt        output of that session
 
 ## Compile, run and test
 
-Windows PowerShell:
+Command Prompt:
 ```
-javac -d out (Get-ChildItem -Recurse -Filter *.java src,test).FullName
+dir /s /b src*.java test*.java > sources.txt
+javac -d out @sources.txt
 java -cp out university.UniversitySystem
-java -cp out ModelSmokeTest
-Get-Content test\demo_input.txt | java -cp out university.UniversitySystem
 ```
 
 ## Menu
-Options 0–7 keep the legacy numbering. **8. Drop Course** is new (the legacy classes had
+Options 0–7 keep the legacy options. **8. Drop Course** is new (the legacy classes had
 `dropCourse()` but no menu option for it).
 
 ## How the controller uses the model
 - The model never prints. Methods return values or throw `UniversityException`.
   Wrap each menu action in `try { ... } catch (UniversityException e) { System.out.println("[ERROR] " + e.getMessage()); }`.
   Also catch `NumberFormatException` around `Integer.parseInt` / `Double.parseDouble`.
+  
 - Store records as `List<Enrollee>` (all five types extend `Enrollee`).
+  
 - Option 1 (list): `System.out.println(i + ": " + e.getSummaryLine());` – no instanceof chain.
+  
 - Option 2 (register): construct the class, then print `getRegistrationMessage()`.
   Exchange: `new InternationalExchangeStudent(id, name, uni, visaText)` (throws if not ACTIVE/EXPIRED).
 - Option 3 (enroll/drop): `enrollCourse(code, units)`, `dropCourse(code)`.
+  
 - Option 4 (assess + grant): `assessFees()` returns the balance. For the grant step, check the capability:
   - `instanceof DiscountEligible` → ask for a rate (0.20) → `applyDiscountRate(rate)`
   - `instanceof GrantRecipient` → ask for PHP amount → `applyResearchGrant(amount)`
   - `instanceof StipendEarner` → ask for raise rate → `raiseStipend(rate)`
   then call `assessFees()` again.
+
 - Option 5 (payment): `processPayment(amount)`. Fees must be assessed first; overpayment is rejected.
+  
 - Option 6 (record + clearance): `System.out.println(e.issueRecord()); System.out.println(e.evaluateClearance());`
+  
 - Option 7 (special update): use safe checks, e.g.
   `if (target instanceof GraduateStudent) { ((GraduateStudent) target).setThesisTopic(...); } else { print "not a grad student" }`
   Visa: `setVisaStatus(VisaStatus.fromText(input))`. Stipend: `setMonthlyStipend(amount)`.
 
 ## Behavior changes vs. legacy
-- Drop subtracts the course's real units; exact code match; no duplicate courses.
-- Re-assessing keeps earlier payments; discounts don't stack.
+- Drop subtracts the course's real units, exact code match, no duplicate courses.
+- Re-assessing keeps earlier payments so discounts don't stack.
 - Clearance needs a current assessment (re-assess after enrolling/dropping or changing a discount).
-- TA: tuition and stipend are separate; stipend is an "offset" against tuition, the rest is payroll payout.
+- TA: tuition and stipend are separate, stipend is an "offset" against tuition, the rest is payroll payout.
