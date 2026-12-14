@@ -15,7 +15,7 @@ import university.model.TeachingAssistant;
 public class RecordService {
     private final List<Enrollee> records = new ArrayList<Enrollee>();
 
-    // same 5 people from the old main()
+
     public void loadSampleData() {
         register(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
         register(new GraduateStudent("2026-002", "Juan Dela Cruz", "AI in Distributed Systems"));
@@ -30,8 +30,7 @@ public class RecordService {
         }
         for (Enrollee existing : records) {
             if (existing.getId().equalsIgnoreCase(record.getId())) {
-                throw new ValidationException("ID " + record.getId() + " is already registered to "
-                        + existing.getFullName() + ".");
+                throw new ValidationException("ID " + record.getId() + " is already registered to " + existing.getFullName() + ".");
             }
         }
         records.add(record);
@@ -42,7 +41,7 @@ public class RecordService {
         if (index < 0 || index >= records.size()) {
             throw new ValidationException("Invalid index. Enter a number from 0 to " + (records.size() - 1) + ".");
         }
-        return records.get(index);
+        return records.get(index); 
     }
 
     public List<Enrollee> getAll() {
