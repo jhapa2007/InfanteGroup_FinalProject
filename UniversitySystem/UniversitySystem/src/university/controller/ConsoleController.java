@@ -74,7 +74,7 @@ public class ConsoleController {
     private void printMenu() {
         System.out.println();
         System.out.println("=======================================================");
-        System.out.println("   UNIVERSITY ENROLLMENT & BILLING SYSTEM (v2 - OOP)   ");
+        System.out.println("       UNIVERSITY ENROLLMENT & BILLING SYSTEM          ");
         System.out.println("=======================================================");
         System.out.println("1. List All Registered Records");
         System.out.println("2. Register New Person");
