@@ -31,7 +31,7 @@ test/demo_output.txt        output of that session
 
 Command Prompt:
 ```
-dir /s /b src*.java test*.java > sources.txt
+dir /s /b *.java > sources.txt
 javac -d out @sources.txt
 java -cp out university.UniversitySystem
 ```
