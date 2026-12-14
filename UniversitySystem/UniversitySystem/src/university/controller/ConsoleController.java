@@ -47,27 +47,46 @@ public class ConsoleController {
     }
 
     private boolean handle(String choice) {
-        if (choice.equals("1")) {
-            listRecords();
-        } else if (choice.equals("2")) {
-            registerPerson();
-        } else if (choice.equals("3")) {
-            enrollCourse();
-        } else if (choice.equals("4")) {
-            assessAndApplyGrant();
-        } else if (choice.equals("5")) {
-            processPayment();
-        } else if (choice.equals("6")) {
-            viewRecordAndClearance();
-        } else if (choice.equals("7")) {
-            specialUpdate();
-        } else if (choice.equals("8")) {
-            dropCourse();
-        } else if (choice.equals("0")) {
-            return false;
-        } else {
-            System.out.println("Invalid option.");
-        }
+
+		switch(choice){
+			case "1":
+				listRecords(); 
+				break;
+
+			case "2":
+				registerPerson();
+				break;
+
+			case "3":
+				enrollCourse();
+				break;
+
+			case "4":
+				assessAndApplyGrant();
+				break;
+
+			case "5":
+				processPayment();
+				break;
+
+			case "6":
+				viewRecordAndClearance();
+				break;
+
+			case "7":
+				specialUpdate();
+				break;
+
+			case "8":
+				dropCourse();
+				break;
+
+			case "0":
+				return  false;
+
+			default:
+				System.out.println("Invalid option.");
+		}
         return true;
     }
 
@@ -95,7 +114,6 @@ public class ConsoleController {
             return;
         }
         for (int i = 0; i < records.size(); i++) {
-            // each class prints its own line, no instanceof needed
             System.out.println(i + ": " + records.get(i).getSummaryLine());
         }
     }
@@ -111,19 +129,31 @@ public class ConsoleController {
         String name = input.readLine("Enter Full Name: ");
 
         Enrollee person;
-        if (type.equals("1")) {
-            person = new RegularUndergrad(id, name, input.readLine("Enter Degree Program: "));
-        } else if (type.equals("2")) {
-            person = new GraduateStudent(id, name, input.readLine("Enter Thesis Topic: "));
-        } else if (type.equals("3")) {
-            String uni = input.readLine("Enter Home University: ");
-            VisaStatus visa = VisaStatus.fromText(input.readLine("Enter Visa Status (ACTIVE/EXPIRED): "));
-            person = new InternationalExchangeStudent(id, name, uni, visa);
-        } else if (type.equals("4")) {
-            person = new TeachingAssistant(id, name, input.readLine("Enter Assigned Course to Assist: "));
-        } else {
-            person = new ExternalAuditor(id, name, input.readLine("Enter External Organization: "));
-        }
+
+		switch(type){
+			case "1":
+				person = new RegularUndergrad(id, name, input.readLine("Enter Degree Program: "));
+				break;
+
+			case "2":
+				person = new GraduateStudent(id, name, input.readLine("Enter Thesis Topic: "));
+				break;
+
+			case "3": {
+				String uni = input.readLine("Enter Home University: ");
+            	VisaStatus visa = VisaStatus.fromText(input.readLine("Enter Visa Status (ACTIVE/EXPIRED): "));
+            	person = new InternationalExchangeStudent(id, name, uni, visa);
+				break;
+			}
+
+			case "4":
+				person = new TeachingAssistant(id, name, input.readLine("Enter Assigned Course to Assist: "));
+				break;
+			
+			default:
+				person = new ExternalAuditor(id, name, input.readLine("Enter External Organization: "));
+		}
+
         // throws if the ID is already used
         service.register(person);
         System.out.println(person.getRegistrationMessage());
@@ -142,11 +172,10 @@ public class ConsoleController {
             units = input.readInt("Units: ");
         }
         entity.enrollCourse(code, units);
-        System.out.println("[ENROLL] Added " + code.toUpperCase() + " to " + entity.getFullName()
-                + ". Total units: " + entity.getTotalUnits());
+        System.out.println("[ENROLL] Added " + code.toUpperCase() + " to " + entity.getFullName() + ". Total units: " + entity.getTotalUnits());
     }
 
-    // option 8 (new)
+    // option 8
     private void dropCourse() {
         Enrollee entity = selectRecord();
         if (entity.getCourses().isEmpty()) {
@@ -155,8 +184,7 @@ public class ConsoleController {
         }
         System.out.println("Current courses: " + entity.getCourses());
         Course removed = entity.dropCourse(input.readLine("Course Code to drop: "));
-        System.out.println("[DROP] Dropped " + removed + " for " + entity.getFullName()
-                + ". Total units: " + entity.getTotalUnits());
+        System.out.println("[DROP] Dropped " + removed + " for " + entity.getFullName() + ". Total units: " + entity.getTotalUnits());
     }
 
     // option 4
@@ -169,24 +197,28 @@ public class ConsoleController {
             return;
         }
 
-        // check what the person CAN do before asking for a value
+        // check what the person can do before asking for a value
         if (entity instanceof DiscountEligible) {
             double rate = input.readDouble("Enter discount rate (e.g., 0.20 for 20%): ");
             ((DiscountEligible) entity).applyDiscountRate(rate);
             System.out.println("[GRANT] Discount rate set to " + Math.round(rate * 100) + "%.");
+			
         } else if (entity instanceof GrantRecipient) {
             double amount = input.readDouble("Enter flat research grant in PHP: ");
             ((GrantRecipient) entity).applyResearchGrant(amount);
             System.out.println("[GRANT] Research grant of " + Money.format(amount) + " recorded.");
+
         } else if (entity instanceof StipendEarner) {
             StipendEarner ta = (StipendEarner) entity;
             double rate = input.readDouble("Enter stipend raise rate (e.g., 0.10 for 10%): ");
             ta.raiseStipend(rate);
             System.out.println("[PAYROLL] Monthly stipend is now " + Money.format(ta.getMonthlyStipend()) + ".");
+
         } else {
             System.out.println("[INFO] This record type has no grant or discount.");
             return;
         }
+
         System.out.println("[ASSESSMENT] Updated Amount Due: " + Money.format(entity.assessFees()));
         if (entity instanceof StipendEarner) {
             System.out.println("[PAYROLL] Net stipend payout: "
@@ -220,33 +252,47 @@ public class ConsoleController {
         System.out.println("3. Update Stipend Amount (TA Only)");
         String sub = input.readLine("Select: ");
 
-        if (sub.equals("1")) {
-            if (target instanceof GraduateStudent) {
-                GraduateStudent grad = (GraduateStudent) target;
-                grad.setThesisTopic(input.readLine("New Thesis Topic: "));
-                System.out.println("Updated successfully.");
-            } else {
-                printWrongType(target, "a graduate student");
-            }
-        } else if (sub.equals("2")) {
-            if (target instanceof InternationalExchangeStudent) {
-                InternationalExchangeStudent ex = (InternationalExchangeStudent) target;
-                ex.setVisaStatus(VisaStatus.fromText(input.readLine("New Visa Status (ACTIVE/EXPIRED): ")));
-                System.out.println("Updated successfully. Visa is now " + ex.getVisaStatus() + ".");
-            } else {
-                printWrongType(target, "an exchange student");
-            }
-        } else if (sub.equals("3")) {
-            if (target instanceof StipendEarner) {
-                StipendEarner ta = (StipendEarner) target;
-                ta.setMonthlyStipend(input.readDouble("New Monthly Stipend: "));
-                System.out.println("Updated successfully. Stipend is now " + Money.format(ta.getMonthlyStipend()) + ".");
-            } else {
-                printWrongType(target, "a teaching assistant");
-            }
-        } else {
-            System.out.println("Invalid option.");
-        }
+		switch(sub){
+			case "1": {
+				if (target instanceof GraduateStudent) {
+					GraduateStudent grad = (GraduateStudent) target;
+					grad.setThesisTopic(input.readLine("New Thesis Topic: "));
+					System.out.println("Updated successfully.");
+            	} else {
+                	printWrongType(target, "a graduate student");
+            	}
+				break;
+			}
+
+			case "2": {
+				if (target instanceof InternationalExchangeStudent) {
+					InternationalExchangeStudent ex = (InternationalExchangeStudent) target;
+					ex.setVisaStatus(VisaStatus.fromText(input.readLine("New Visa Status (ACTIVE/EXPIRED): ")));
+					System.out.println("Updated successfully. Visa is now " + ex.getVisaStatus() + ".");
+            	} else {
+                	printWrongType(target, "an exchange student");
+            	}
+				break;
+			}
+
+			case "3": {
+				if (target instanceof StipendEarner) {
+					StipendEarner ta = (StipendEarner) target;
+					ta.setMonthlyStipend(input.readDouble("New Monthly Stipend: "));
+					System.out.println("Updated successfully. Stipend is now " + Money.format(ta.getMonthlyStipend()) + ".");
+            	} else {
+                	printWrongType(target, "a teaching assistant");
+            	}
+				break;
+			}
+
+			default:
+				System.out.println("Invalid option.");
+				break;
+
+		}
+
+
     }
 
     private void printWrongType(Enrollee target, String expected) {
@@ -259,7 +305,7 @@ public class ConsoleController {
         if (service.isEmpty()) {
             throw new ValidationException("No records yet. Register a person first.");
         }
-        int idx = input.readInt("Enter Record Index (0 to " + (service.size() - 1) + "): ");
-        return service.getByIndex(idx);
+        int index = input.readInt("Enter Record Index (0 to " + (service.size() - 1) + "): ");
+        return service.getByIndex(index);
     }
 }
