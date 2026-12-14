@@ -1,0 +1,458 @@
+% ============================================================================
+% Section IV - System Evaluation  +  Appendix A (AI Use Disclosure)
+% + Appendix B (GitHub Repository Guide)
+%
+% Needs these packages in the DCS template preamble (add if missing):
+%   \usepackage{booktabs}  \usepackage{array}  \usepackage{longtable}
+%   \usepackage{graphicx}  \usepackage{xcolor}
+% If the template uses \chapter{} for main sections, change every
+% \section -> \chapter, \subsection -> \section, \subsubsection -> \subsection.
+% Text shown in red = still needs a team member's input. Remove before submit.
+% ============================================================================
+
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\begingroup\sloppy % allows long class names to wrap; closed at the end of this file
+
+\section{System Evaluation}
+\label{sec:evaluation}
+
+This section evaluates the refactored University Enrollment and Billing System
+in terms of its complexity, functionality, and structural consistency. It also
+states the capabilities and limitations of the system and of its internal
+structure (data types, attributes, methods, and class types). All figures are
+taken from the group's repository (branch \texttt{main}), from the console demo
+script (\texttt{test/demo\_input.txt}) and from the smoke-test program
+(\texttt{test/ModelSmokeTest.java}).
+
+\subsection{Evaluation Approach}
+The evaluation used three sources of evidence:
+\begin{enumerate}
+  \item \textbf{Static review of the source code.} Every \texttt{.java} file in
+        \texttt{src/university} was read and counted (files, lines, types,
+        access modifiers, casts, and \texttt{instanceof} checks).
+  \item \textbf{Scripted console session.} The file \texttt{test/demo\_input.txt}
+        drives every menu option (0--8), including invalid input. The resulting
+        output was compared with the saved \texttt{test/demo\_output.txt}; both
+        were identical.
+  \item \textbf{Model smoke test.} \texttt{ModelSmokeTest} runs 43 plain-Java
+        checks on the model layer without any external library. All 43 checks
+        passed (43 passed, 0 failed).
+\end{enumerate}
+
+\subsection{Complexity}
+
+\subsubsection{Size and organization}
+The legacy single-file program was decomposed into 31 source files in six
+packages. Table~\ref{tab:size} shows how the code is distributed.
+
+\begin{table}[htbp]
+\centering
+\caption{Size of the refactored code base (\texttt{src/university})}
+\label{tab:size}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Package} & \textbf{Contents} & \textbf{Files} & \textbf{Lines} \\
+\midrule
+\texttt{capability}  & 7 capability interfaces                          & 7 & 67  \\
+\texttt{common}      & value types, enums, helpers                       & 8 & 297 \\
+\texttt{exception}   & 4 exception classes                               & 4 & 37  \\
+\texttt{model}       & 2 abstract classes, 5 entities, 1 helper          & 8 & 766 \\
+\texttt{service}     & \texttt{RecordService}                            & 1 & 59  \\
+\texttt{controller}  & \texttt{ConsoleController}, \texttt{ConsoleInput} & 2 & 334 \\
+(root)               & \texttt{UniversitySystem} (\texttt{main})         & 1 & 25  \\
+\midrule
+\textbf{Total}       &                                                   & \textbf{31} & \textbf{1,585} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Class types and inheritance depth}
+The system uses the following class types:
+\begin{itemize}
+  \item \textbf{Interfaces (7):} \texttt{Enrollable}, \texttt{Billable},
+        \texttt{Clearable}, \texttt{RecordIssuable}, \texttt{DiscountEligible},
+        \texttt{GrantRecipient}, \texttt{StipendEarner}.
+  \item \textbf{Abstract classes (2):} \texttt{UniversityMember} and
+        \texttt{Enrollee}.
+  \item \textbf{Concrete entity classes (5):} \texttt{RegularUndergrad},
+        \texttt{GraduateStudent}, \texttt{InternationalExchangeStudent},
+        \texttt{TeachingAssistant}, \texttt{ExternalAuditor}.
+  \item \textbf{Enumerations (2):} \texttt{FeeSchedule}, \texttt{VisaStatus}.
+  \item \textbf{Final value/helper classes:} \texttt{Course}, \texttt{CourseLoad},
+        \texttt{Ledger}, \texttt{ClearanceStatus}; utility classes
+        \texttt{Money}, \texttt{Validate}, and the package-private
+        \texttt{BillingRules}.
+  \item \textbf{Exception hierarchy (4):} \texttt{UniversityException}
+        (extends \texttt{RuntimeException}) with \texttt{ValidationException},
+        \texttt{EnrollmentException}, and \texttt{BillingException}.
+\end{itemize}
+The inheritance depth is three levels:
+\texttt{UniversityMember} $\rightarrow$ \texttt{Enrollee} $\rightarrow$ one of the
+five entity classes. The legacy code had a flat structure with the same fields
+and methods repeated in every class. In the refactored code, \texttt{Enrollee}
+holds the shared state (a \texttt{CourseLoad}, a \texttt{Ledger}, and a
+\texttt{cleared} flag) through composition.
+
+\subsubsection{Template Method as the main complexity-reduction device}
+\texttt{Enrollee} fixes the sequence of steps for enrolling, assessing fees,
+evaluating clearance, and issuing a record. These methods
+(\texttt{enrollCourse}, \texttt{dropCourse}, \texttt{assessFees},
+\texttt{processPayment}, \texttt{evaluateClearance}, \texttt{issueRecord}, and
+the getters) are declared \texttt{final}, so subclasses cannot change the order
+of the steps. Subclasses vary only the protected hooks, for example
+\texttt{createCourse}, \texttt{checkEnrollmentAllowed}, \texttt{getMaxUnits},
+\texttt{computeCredits}, and \texttt{getAdditionalHoldReason}, and implement the
+abstract methods \texttt{computeGrossCharges} and \texttt{getClearedMessage}.
+As a result, the long \texttt{if-else} chains of the legacy controller were
+replaced by dynamic dispatch. For example, the Exchange student's visa rule
+lives in one overriding method (\texttt{checkEnrollmentAllowed}) instead of a
+condition in the controller.
+
+\subsubsection{Data types used}
+Table~\ref{tab:datatypes} summarizes the main data types and why each was
+chosen.
+
+\begin{table}[htbp]
+\centering
+\caption{Main data types and their purpose}
+\label{tab:datatypes}
+\begin{tabular}{@{}p{4.2cm}p{3.2cm}p{6.2cm}@{}}
+\toprule
+\textbf{Attribute} & \textbf{Type} & \textbf{Reason} \\
+\midrule
+\texttt{id}, \texttt{fullName}            & \texttt{String}  & Text; \texttt{id} is \texttt{final} and cannot change after construction. \\
+\texttt{units}, \texttt{totalUnits}       & \texttt{int}     & Whole units; zero marks an audit course. \\
+\texttt{discountRate}                      & \texttt{double}  & A rate from 0.0 to 1.0 (0.20 = 20\%), checked by \texttt{BillingRules.requireRate}. \\
+\texttt{researchGrant}, \texttt{monthlyStipend} & \texttt{double} & A flat peso amount, checked to be non-negative. \\
+\texttt{grossCharges}, \texttt{credits}, \texttt{payments} (in \texttt{Ledger}) & \texttt{long} (centavos) & Exact integer arithmetic; avoids floating-point rounding errors in billing. \\
+\texttt{visaStatus}                        & \texttt{VisaStatus} (enum) & Only \texttt{ACTIVE} or \texttt{EXPIRED}; misspellings are impossible. \\
+rate tables                                & \texttt{FeeSchedule} (enum) & Undergraduate and graduate rates kept in one place. \\
+\texttt{courses}                           & \texttt{List<Course>} & Returned as an unmodifiable list so outside code cannot alter it. \\
+\texttt{assessed}, \texttt{current}, \texttt{cleared} & \texttt{boolean} & State flags used to enforce ``assess before paying'' and ``re-assess after changes''. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Functionality}
+Table~\ref{tab:functions} maps each console option to the classes and methods
+that implement it. Options 0 to 7 are the legacy options; option 8 (Drop
+Course) is new, because the legacy classes had a \texttt{dropCourse()} method
+but no menu entry for it.
+
+\begin{table}[htbp]
+\centering
+\caption{Menu options and their implementation}
+\label{tab:functions}
+\small
+\begin{tabular}{@{}cp{3.1cm}p{8.6cm}@{}}
+\toprule
+\textbf{Opt.} & \textbf{Operation} & \textbf{Main classes and methods} \\
+\midrule
+1 & List records       & \texttt{ConsoleController.listRecords()} calls \texttt{getSummaryLine()}; each entity supplies its own detail, so no type check is needed. \\
+2 & Register person    & Constructor of the chosen entity, then \texttt{RecordService.register()}, which rejects duplicate IDs. \\
+3 & Enroll course      & \texttt{Enrollee.enrollCourse()}: unit limit (24 undergraduate, 12 graduate), duplicate check, visa check (Exchange), and units forced to 0 (Auditor). \\
+4 & Assess and apply grant & \texttt{assessFees()}; then \texttt{applyDiscountRate()}, \texttt{applyResearchGrant()}, or \texttt{raiseStipend()} depending on the capability interface the record implements. \\
+5 & Process payment    & \texttt{Ledger.recordPayment()}: rejects zero or negative amounts, payment before assessment, and overpayment. \\
+6 & View record and clearance & \texttt{issueRecord()} and \texttt{evaluateClearance()}; returns a \texttt{ClearanceStatus}. \\
+7 & Special update     & \texttt{setThesisTopic()}, \texttt{setVisaStatus()}, \texttt{setMonthlyStipend()}, each guarded by an \texttt{instanceof} check. \\
+8 & Drop course (new)  & \texttt{Enrollee.dropCourse()} subtracts the real units of the exact course code. \\
+0 & Exit               & Leaves the loop in \texttt{ConsoleController.run()}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Behavioral corrections over the legacy system.} According to the
+repository documentation, the refactored system: (a) drops a course using its
+real units and an exact code match (so \texttt{IT2} does not match
+\texttt{IT202}); (b) refuses duplicate courses; (c) keeps earlier payments when
+fees are re-assessed, so discounts do not stack; (d) requires a current
+assessment before clearance is granted; and (e) separates a Teaching
+Assistant's tuition from the stipend, treating the stipend as an offset against
+tuition with the remainder shown as the net payroll payout.
+
+\paragraph{Test results.} The scripted session produced the same output as the
+saved \texttt{demo\_output.txt}. It includes invalid cases such as a unit load
+above the limit, a duplicate course, a non-existent course to drop, a negative
+payment, non-numeric input, an overpayment, enrolling an Exchange student with
+an expired visa, a duplicate student ID, and out-of-range record indexes. In
+all of these cases the program printed an \texttt{[ERROR]} message and returned
+to the menu instead of crashing. The 43 model checks also passed.
+
+\subsection{Structural Consistency}
+
+\paragraph{Interface segregation.} The single ``fat'' interface of the legacy
+code was split into seven small interfaces, each with one purpose. The
+ambiguity of \texttt{applyScholarshipOrGrant()}, which meant a percentage in
+some classes and a flat amount in others, is resolved by three separate
+contracts: \texttt{DiscountEligible} (rate, 0.20 = 20\%), \texttt{GrantRecipient}
+(flat PHP amount), and \texttt{StipendEarner} (payroll). A class implements only
+the capabilities it really has; for instance, \texttt{ExternalAuditor} does not
+implement any grant or stipend method.
+
+\paragraph{Encapsulation.} A search of all source files found no
+\texttt{public} or \texttt{protected} instance fields. Every attribute is
+\texttt{private}; \texttt{protected} is used only for hook methods and for the
+constant \texttt{NO\_UNIT\_LIMIT}. Values are validated in constructors and
+setters through \texttt{Validate} and \texttt{BillingRules}, which throw a
+\texttt{ValidationException} or \texttt{BillingException}. Constructor chaining
+is used, for example \texttt{TeachingAssistant(id, name, course)} called by
+the four-argument constructor with a custom stipend.
+
+\paragraph{Safe polymorphism.} Every explicit cast in
+\texttt{ConsoleController} is placed after an \texttt{instanceof} check (nine
+checks in total), so the \texttt{ClassCastException} of the legacy Option~7
+cannot occur. Record selection goes through \texttt{RecordService.getByIndex()},
+which throws a \texttt{ValidationException} for an out-of-range index, and
+\texttt{ConsoleInput} keeps asking until a valid number is typed.
+
+\paragraph{Separation of concerns.} The model never prints; it returns values or
+throws \texttt{UniversityException}. The controller catches this single parent
+type and prints the message. Dependencies run in one direction
+(controller $\rightarrow$ service $\rightarrow$ model $\rightarrow$ common), and
+no model class depends on the controller.
+
+\paragraph{Consistency of the diagrams with the code.} The Use Case Diagram and
+the UML Class Diagrams in Section~II were prepared from the final source files
+on branch \texttt{main}. Class names, inheritance and realization relations,
+attribute names and types, and the 31-file package structure were checked
+against the code. The diagrams should be re-checked if the code changes again.
+
+\subsection{Capabilities}
+\begin{itemize}
+  \item All legacy console operations work, plus the new Drop Course option.
+  \item A new learner category can be added by creating one subclass of
+        \texttt{Enrollee} and overriding only the hooks that differ; the shared
+        enroll, billing, clearance, and record logic is not copied again.
+  \item Billing is exact to the centavo and cannot produce a negative balance
+        (credits are capped at the gross charge in \texttt{Ledger}).
+  \item The program does not crash on invalid menu choices, invalid numbers,
+        wrong record types, or business-rule violations.
+  \item The system uses only the standard JDK and runs in a console loop until
+        the user selects 0.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{enumerate}
+  \item \textbf{No persistence.} Records are kept in an in-memory
+        \texttt{ArrayList}; all data is lost when the program exits, and only
+        the five sample records are reloaded.
+  \item \textbf{Controller still depends on concrete types.} Registration
+        (Option~2) uses an \texttt{if-else} on the type code, and Options~4 and
+        7 use \texttt{instanceof} chains. These are safe, but adding a new
+        capability or entity type still requires editing the controller, so the
+        Open/Closed Principle is only partly met. A factory or a per-entity
+        menu-action object would remove this.
+  \item \textbf{Mutually exclusive grant branches.} In Option~4 the checks are
+        \texttt{else-if}; a future entity that implements both
+        \texttt{DiscountEligible} and \texttt{GrantRecipient} would only receive
+        the first.
+  \item \textbf{Mixed money representation.} The \texttt{Ledger} stores
+        centavos in \texttt{long}, but the public interfaces
+        (\texttt{Billable}, \texttt{DiscountEligible}, \dots) still use
+        \texttt{double} and convert with \texttt{Math.round}. A \texttt{Money}
+        value object or \texttt{BigDecimal} would be stricter.
+  \item \textbf{Hard-coded fee rules.} Rates and fees
+        (\texttt{FeeSchedule}, \texttt{ADMIN\_FEE},
+        \texttt{FOREIGN\_STUDENT\_SURCHARGE}, \texttt{FEE\_PER\_AUDITED\_COURSE},
+        \texttt{DEFAULT\_MONTHLY\_STIPEND}) are constants in the code; changing
+        them requires recompiling.
+  \item \textbf{Cached clearance flag.} \texttt{isCleared()} returns the value
+        stored by the last call to \texttt{evaluateClearance()}, so it can be
+        out of date after a later change.
+  \item \textbf{Index-based selection.} Records are chosen by list position, not
+        by student ID, which is less convenient for large lists.
+  \item \textbf{Limited automated testing.} Tests are a custom
+        \texttt{main}-based smoke test (model layer only); there is no JUnit
+        suite and no automated test of the controller. The controller is
+        checked only by the scripted session.
+  \item \textbf{Modeling assumptions.} A Teaching Assistant's credit is the full
+        monthly stipend capped at the tuition, and an Exchange student's charge
+        is flat and does not depend on units. These follow the legacy rules as
+        interpreted by the team and are not configurable.
+\end{enumerate}
+
+\subsection{Summary of the Evaluation}
+The refactored system meets the objectives of the project: it is split into
+cohesive packages, uses a three-level inheritance hierarchy with segregated
+capability interfaces, hides all state behind validated methods, and replaces
+unsafe casts with safe type checks, while keeping every legacy console
+operation working. The main remaining weaknesses are the lack of persistence,
+the type checks that remain in the controller, and the limited automated
+testing.
+
+
+% ============================================================================
+\appendix
+
+\section{AI Use Disclosure}
+\label{app:ai}
+
+This appendix explains how artificial intelligence (AI) tools, such as Claude and
+ChatGPT, were used throughout the project and the preparation of its technical
+documentation. These tools were mainly used to assist the group members in
+understanding the existing Java source code, reviewing diagrams, and clarifying
+technical information. Google was also used as a reference when preparing the
+diagrams and written documentation. The group members manually reviewed, edited,
+and verified the content before including it in the final project. The group takes
+full responsibility for the accuracy and final presentation of the submitted work.
+
+\subsection{Tools Used}
+
+\paragraph{Infante -- Tools and References Used.}
+\begin{itemize}
+  \item \textbf{Draw.io} --- used to create, edit, and arrange the Use Case Diagram
+        and the UML Class Diagrams.
+  \item \textbf{Google} --- used as a reference to find information and examples
+        related to the diagrams and project documentation.
+  \item \textbf{GeeksforGeeks.org} --- used as an additional reference for
+        understanding programming concepts, Java, and technical information.
+  \item \textbf{Claude} --- used as an additional learning tool to understand and
+        explain the existing Java source code, including its classes, methods, and
+        functionality.
+\end{itemize}
+
+\paragraph{Hapa -- Google and GeeksforGeeks.org.}
+Used to help understand and clarify the existing Java source code, including the
+purpose of classes, methods, and program functionality.
+
+\paragraph{Broncano -- Claude and GeeksforGeeks.org.}
+Used as a reference tool to explain unfamiliar parts of the Java code and improve
+understanding of how different components work together.
+
+\paragraph{Caro -- Claude and GeeksforGeeks.org.}
+Used to assist in understanding Java programming concepts and reviewing the
+functionality of the existing code.
+
+\paragraph{Group Members.}
+Used to examine and explain the existing source code one file at a time to help the
+members understand the project structure, classes, methods, and overall program
+functionality.
+
+\subsection{How AI Was Used for Documentation and Diagrams}
+\begin{enumerate}
+  \item \textbf{Reading the requirements.} I understood the project specification
+        to be able to do all the tasks that I had planned, namely the Diagrams,
+        Evaluation, and Documentation, so I did it and focused on doing all my
+        tasks.
+  \item \textbf{Code review for the evaluation.} Claude was used only as an
+        assisting tool to help the group members understand the existing source
+        code and how the program works. The members reviewed and studied the code
+        one by one, focusing on understanding the purpose of each class, method,
+        and function, as well as how they work together. Claude also helped
+        explain unfamiliar parts of the code to make them easier to understand.
+        The group members used Claude as a learning reference to understand their
+        own code and prepare to explain its functionality during the evaluation.
+  \item \textbf{Diagrams.} The Use Case Diagram and the UML Class Diagrams were
+        created and edited using Draw.io. Google search results were also used as
+        references to guide the diagram layout, structure, and proper notation.
+        The diagrams were carefully reviewed and adjusted to ensure that they
+        accurately represented the system's functionality, classes, and
+        relationships.
+  \item \textbf{Drafting text.} I manually wrote and prepared Section~IV (System
+        Evaluation), Appendix~A (this appendix), and Appendix~B (GitHub Repository
+        Guide). I also used Google as a reference and guide in organizing and
+        developing the content. Additionally, I personally prepared the draft
+        outline of the presentation slides.
+  \item \textbf{Human review.} I personally reviewed the project documentation and
+        diagrams to ensure accuracy and consistency. I checked the diagrams
+        against the system requirements, revised unclear statements, corrected
+        grammar and wording, and made adjustments to the diagram layouts in
+        Draw.io. I also reviewed the written sections to ensure that the
+        information was clear, organized, and properly presented.
+\end{enumerate}
+
+\subsection{How AI Was Used in the Java Implementation}
+The group members used AI tools such as Claude and ChatGPT as learning and
+reference tools to help understand the existing Java implementation. These tools
+were used to explain the purpose and functionality of classes, methods, and other
+parts of the code. The members studied and reviewed the source code one by one to
+understand how the program works and how its components interact. AI was used to
+assist in understanding and explaining the code, not to generate or write the Java
+implementation. The members relied on their own understanding when reviewing and
+explaining the existing code.
+
+\subsection{How AI Was Used in Sections I--III}
+The assigned sections were primarily written and prepared manually by the
+respective group members. Google was used as a reference to gather information and
+guide the writing process. AI tools such as Claude and ChatGPT were used only when
+needed to help understand or clarify certain information and improve the wording of
+the content. Each member reviewed and made the necessary revisions to their
+assigned section to ensure accuracy, clarity, and consistency.
+
+
+% ============================================================================
+\section{GitHub Repository Guide}
+\label{app:repo}
+
+\paragraph{Repository.} \texttt{https://github.com/jhapa2007/InfanteGroup\_FinalProject}
+(public, branch \texttt{main}).
+
+\paragraph{Folder structure.} The Java project is inside
+\texttt{UniversitySystem/UniversitySystem/}.
+
+\begin{verbatim}
+InfanteGroup_FinalProject/
+|-- README.md                      (repository title)
+`-- UniversitySystem/UniversitySystem/
+    |-- README.md                  (folders, build steps, menu)
+    |-- sources.txt                (list of .java files used by javac)
+    |-- src/university/
+    |   |-- UniversitySystem.java  (main method)
+    |   |-- capability/            7 interfaces
+    |   |-- common/                Course, CourseLoad, Ledger, Money,
+    |   |                          Validate, FeeSchedule, VisaStatus,
+    |   |                          ClearanceStatus
+    |   |-- controller/            ConsoleController, ConsoleInput
+    |   |-- exception/             UniversityException + 3 subclasses
+    |   |-- model/                 UniversityMember, Enrollee,
+    |   |                          5 entity classes, BillingRules
+    |   `-- service/               RecordService
+    |-- test/
+    |   |-- ModelSmokeTest.java    43 model checks (no JUnit)
+    |   |-- demo_input.txt         scripted console session
+    |   `-- demo_output.txt        saved output of that session
+    `-- out/                       compiled .class files
+\end{verbatim}
+
+\paragraph{Where to start reading.}
+\begin{enumerate}
+  \item \texttt{README.md} inside \texttt{UniversitySystem/UniversitySystem}
+        for the overview and menu.
+  \item \texttt{model/UniversityMember.java} and \texttt{model/Enrollee.java}
+        for the base classes and the shared logic.
+  \item The five entity classes in \texttt{model/} to see what each type
+        overrides.
+  \item \texttt{capability/} for the role interfaces.
+  \item \texttt{controller/ConsoleController.java} for the menu, and
+        \texttt{service/RecordService.java} for record storage.
+\end{enumerate}
+
+\paragraph{Compile and run} (standard JDK, run from
+\texttt{UniversitySystem/UniversitySystem}). On Windows Command Prompt:
+\begin{verbatim}
+dir /s /b src*.java test*.java > sources.txt
+javac -d out @sources.txt
+java -cp out university.UniversitySystem
+\end{verbatim}
+On Linux or macOS:
+\begin{verbatim}
+find src test -name "*.java" > sources.txt
+javac -d out @sources.txt
+java -cp out university.UniversitySystem
+\end{verbatim}
+
+\paragraph{Run the tests.}
+\begin{verbatim}
+java -cp out ModelSmokeTest
+java -cp out university.UniversitySystem < test/demo_input.txt
+\end{verbatim}
+The first command should end with \texttt{PASSED 43, FAILED 0}. The second
+should reproduce \texttt{test/demo\_output.txt}.
+
+\paragraph{Ownership of the code (from the repository README).} The model layer
+(\texttt{capability}, \texttt{model}, \texttt{common}, \texttt{exception}) was
+written by Broncano, and the operations layer (\texttt{service},
+\texttt{controller}, \texttt{UniversitySystem}) by Caro. Hapa integrated the
+code and manages the repository.
+
+\endgroup
